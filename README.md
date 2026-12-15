@@ -1,98 +1,157 @@
 <div align="center">
 
-# Ketenagakerjaan Hungaria 2009–2026
-### Clustering wilayah dengan K-Means dan peramalan 5 tahun ke depan
+# 📊 Analisis Ketenagakerjaan Hungaria
 
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![scikit-learn](https://img.shields.io/badge/scikit--learn-K--Means-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
-[![statsmodels](https://img.shields.io/badge/statsmodels-SARIMA%20%7C%20Holt--Winters-4B8BBE)](https://www.statsmodels.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+### Clustering wilayah & peramalan 5 tahun ke depan (2009–2031)
 
-[![Buka di Colab: Clustering](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/USERNAME/analisis-ketenagakerjaan-hungaria/blob/main/notebooks/01_clustering_kmeans_UTS.ipynb)
-[![Buka di Colab: Forecasting](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/USERNAME/analisis-ketenagakerjaan-hungaria/blob/main/notebooks/02_forecasting_UAS.ipynb)
+*Proyek mata kuliah **Analisis Big Data** · Sistem Komputer · Fakultas Ilmu Komputer · Universitas Sriwijaya*
+
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-K--Means-F7931E?logo=scikitlearn&logoColor=white)
+![statsmodels](https://img.shields.io/badge/statsmodels-SARIMA%20%7C%20Holt--Winters-2E8B57)
+![Data](https://img.shields.io/badge/Data-KSH%20Hungary-DC143C)
+![Status](https://img.shields.io/badge/status-selesai-brightgreen)
+
+[![Buka UTS di Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hestisisi3/ketenagakerjaan-hungaria-ml/blob/main/UTS%20CLUSTERING.ipynb)
+[![Buka UAS di Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hestisisi3/ketenagakerjaan-hungaria-ml/blob/main/UAS%20FORECASTING.ipynb)
 
 </div>
 
 ---
 
-## Tentang proyek
+## 👥 Tim Penyusun
 
-Proyek ini dibuat untuk mata kuliah **Analisis Big Data** (Sistem Komputer, Universitas Sriwijaya) dan terdiri dari dua tahap yang saling nyambung:
+| Nama | Program Studi |
+|---|---|
+| **Hesti Sisila Wati** | Sistem Komputer, Fakultas Ilmu Komputer, Universitas Sriwijaya |
+| **Nabila Triza** | Sistem Komputer, Fakultas Ilmu Komputer, Universitas Sriwijaya |
+| **Maike Haryanti** | Sistem Komputer, Fakultas Ilmu Komputer, Universitas Sriwijaya |
 
-1. **UTS, Clustering.** Mengelompokkan 20 wilayah setingkat county di Hungaria berdasarkan kondisi pasar tenaga kerjanya.
-2. **UAS, Peramalan.** Memprediksi kondisi tiap wilayah sampai kuartal 2 tahun 2031, lalu melihat apakah ada wilayah yang diperkirakan pindah kelompok.
+---
 
-Datanya berasal dari KSH (Hungarian Central Statistical Office), berupa data kuartalan penduduk usia 15–64 tahun dari kuartal 1 2009 sampai kuartal 2 2026 (70 periode × 20 wilayah = 1.400 baris).
+## 📌 Tentang Proyek
 
-## Alur kerja
+Proyek ini terdiri dari dua tahap yang saling nyambung:
 
+| Tahap | Pertanyaan yang dijawab | Notebook |
+|---|---|---|
+| 🔹 **UTS: Clustering** | Wilayah mana saja di Hungaria yang punya kondisi pasar tenaga kerja serupa? | [`UTS CLUSTERING.ipynb`](UTS%20CLUSTERING.ipynb) |
+| 🔹 **UAS: Peramalan** | Bagaimana kondisi tiap wilayah sampai kuartal 2 2031, dan adakah yang diperkirakan pindah kelompok? | [`UAS FORECASTING.ipynb`](UAS%20FORECASTING.ipynb) |
+
+**Data:** KSH (Hungarian Central Statistical Office), data kuartalan penduduk usia 15–64 tahun, kuartal 1 2009 sampai kuartal 2 2026.
+**Ukuran:** 20 wilayah setingkat county × 70 kuartal = **1.400 baris × 13 kolom**.
+
+---
+
+## 🔄 Alur Kerja
+
+```mermaid
+flowchart TD
+    A["📥 Data mentah KSH (CSV)"] -->|"rapikan header, Quarter, Year<br/>buang baris agregat"| B["🧹 Dataset bersih<br/>1.400 × 13"]
+    B --> C["🔹 UTS<br/>EDA → pilih K → K-Means → label cluster"]
+    B --> D["🔹 UAS<br/>Holt-Winters vs SARIMA vs Naive<br/>→ prediksi 20 kuartal"]
+    C -->|"pusat cluster"| E["🗺️ Pemetaan prediksi ke cluster<br/>siapa yang pindah kelompok?"]
+    D --> E
 ```
-Data mentah KSH (CSV)
-      │  rapikan header, Quarter, Year; buang baris agregat
-      ▼
-Dataset bersih (1.400 × 13)
-      │
-      ├──► Notebook 01: EDA → pilih K → K-Means → label cluster
-      │
-      └──► Notebook 02: Holt-Winters vs SARIMA vs Naive → prediksi 20 kuartal → pemetaan ke cluster
-```
 
-## Isi repositori
+---
 
-```
-├── notebooks/
-│   ├── 01_clustering_kmeans_UTS.ipynb    # pembersihan data, EDA, K-Means
-│   └── 02_forecasting_UAS.ipynb          # peramalan dan pemetaan ke cluster
-├── data/                                 # dataset bersih (lihat data/README.md)
-├── assets/                               # gambar untuk README
-├── requirements.txt
-├── LICENSE
-└── README.md
-```
+## 🏆 Hasil Utama
 
-## Hasil utama
+### 1️⃣ Clustering (UTS)
 
-### 1. Clustering (notebook 01)
+Dua skenario fitur dibandingkan:
 
-Dua skenario fitur dibandingkan. Skenario A memakai 6 fitur dan ternyata hanya memisahkan Budapest dan Pest (wilayah besar) dari county lain, jadi lebih mencerminkan ukuran wilayah daripada kondisi tenaga kerja. Skenario B memakai tiga rasio, yaitu *activity rate*, *unemployment rate*, dan *potential labour reserve rate*, dan hasilnya lebih mudah ditafsirkan.
+- **Skenario A (6 fitur):** hanya memisahkan Budapest dan Pest (wilayah besar) dari county lain, jadi lebih mencerminkan *ukuran wilayah* daripada kondisi tenaga kerja.
+- **Skenario B (3 rasio):** Activity rate, Unemployment rate, dan Potential labour reserve rate. Hasilnya lebih mudah ditafsirkan. ✅
 
-Silhouette dan Davies-Bouldin menunjuk K = 2, sedangkan Calinski-Harabasz dan metode elbow menunjuk K = 3. K = 3 dipilih karena memberi kelompok menengah yang bermakna.
+Silhouette dan Davies-Bouldin menunjuk **K = 2**, sedangkan Calinski-Harabasz dan elbow menunjuk **K = 3**. Kami memilih **K = 3** karena memberi kelompok *menengah* yang bermakna.
 
-![Hasil clustering](assets/clustering-scatter.png)
+<div align="center">
+  <img src="clustering-scatter.png" alt="Hasil clustering K-Means" width="85%">
+</div>
 
 | Cluster | Activity rate | Unemployment rate | Tafsiran |
-|---|---|---|---|
-| 2 | ± 76,3% (tertinggi) | terendah | Relatif baik |
-| 0 | ± 70,0% | ± 7,5% | Menengah |
-| 1 | ± 61,5% (terendah) | tertinggi | Relatif kurang baik |
+|:---:|:---:|:---:|---|
+| **2** | ± 76,3% (tertinggi) | ± 3,2% (terendah) | 🟢 Relatif baik |
+| **0** | ± 70,0% | ± 7,5% | 🟡 Menengah |
+| **1** | ± 61,5% (terendah) | ± 12,9% (tertinggi) | 🔴 Relatif kurang baik |
 
-### 2. Peramalan (notebook 02)
+### 2️⃣ Peramalan (UAS)
 
-Tiga model diuji pada 8 kuartal terakhir untuk setiap wilayah dan fitur: **Holt-Winters**, **SARIMA**, dan **Naive** sebagai pembanding.
+Tiga model diuji pada **8 kuartal terakhir** untuk setiap wilayah dan fitur: **Holt-Winters**, **SARIMA**, dan **Naive** (pembanding). Orde SARIMA dan konfigurasi Holt-Winters dipilih per deret berdasarkan AIC, hanya memakai data latih.
 
 | Fitur | Holt-Winters (MAE) | SARIMA (MAE) | Naive (MAE) | Model terpilih |
-|---|---|---|---|---|
-| Activity rate | 1,605 | 1,456 | 1,442 | SARIMA |
-| Unemployment rate | 1,114 | 1,290 | 1,155 | Holt-Winters |
-| Potential reserve rate | 1,017 | 1,144 | 1,008 | Holt-Winters |
+|---|:---:|:---:|:---:|:---:|
+| Activity rate | 1,605 | **1,456** | 1,442 | SARIMA |
+| Unemployment rate | **1,114** | 1,290 | 1,155 | Holt-Winters |
+| Potential reserve rate | **1,017** | 1,144 | 1,008 | Holt-Winters |
 
-Model terpilih kemudian dilatih ulang pada seluruh data dan dipakai memprediksi kuartal 3 2026 sampai kuartal 2 2031.
+Model terpilih dilatih ulang pada seluruh data, lalu memprediksi **kuartal 3 2026 sampai kuartal 2 2031** (20 kuartal).
 
-![Contoh prediksi](assets/forecast-contoh.png)
+<div align="center">
+  <img src="forecast-contoh.png" alt="Contoh hasil peramalan" width="85%">
+</div>
 
-Dari 20 wilayah, hasil prediksi hanya menunjukkan **satu wilayah yang berpindah cluster** (dari "Relatif baik" ke "Menengah").
+### 3️⃣ Siapa yang pindah cluster?
 
-> **Catatan jujur.** Model Naive ternyata hampir sama akuratnya dengan model yang lebih rumit, dan pada data uji akurasi pemetaan cluster Naive (0,938) malah sedikit lebih tinggi daripada SARIMA (0,906) dan Holt-Winters (0,888). Artinya deret ini cukup fluktuatif dan pendek, sehingga prediksi jangka panjang sebaiknya dibaca sebagai gambaran kecenderungan, bukan angka pasti.
+| | Relatif baik | Menengah | Relatif kurang baik |
+|---|:---:|:---:|:---:|
+| **Sekarang** | 15 wilayah | 5 wilayah | 0 |
+| **Prediksi 2031** | 14 wilayah | 6 wilayah | 0 |
 
-## Cara menjalankan
+Hanya **satu wilayah** yang diperkirakan berpindah: **Jász-Nagykun-Szolnok** (Relatif baik → Menengah).
 
-**Di Google Colab (paling mudah).** Klik tombol *Open in Colab* di bagian atas, lalu unggah berkas data saat diminta.
+<details>
+<summary><b>📋 Validasi pemetaan cluster (klik untuk buka)</b></summary>
 
-**Di komputer sendiri.**
+<br>
+
+Prediksi tiga fitur pada 8 kuartal data uji diubah menjadi cluster, lalu dibandingkan dengan cluster aktual (20 wilayah × 8 kuartal = 160 pengamatan).
+
+| Model | Akurasi | F1 macro |
+|---|:---:|:---:|
+| Naive (pembanding) | 0,938 | 0,612 |
+| SARIMA | 0,906 | 0,593 |
+| Holt-Winters | 0,888 | 0,571 |
+
+</details>
+
+> ### ⚠️ Catatan jujur
+> Model **Naive** ternyata hampir sama akuratnya dengan model yang lebih rumit. Pada data uji, akurasi pemetaan cluster Naive (0,938) malah sedikit lebih tinggi daripada SARIMA (0,906) dan Holt-Winters (0,888). Artinya deret ini cukup fluktuatif dan pendek, sehingga prediksi jangka panjang sebaiknya dibaca sebagai **gambaran kecenderungan**, bukan angka pasti.
+
+---
+
+## 📁 Isi Repositori
+
+| File | Keterangan |
+|---|---|
+| `UTS CLUSTERING.ipynb` | Pembersihan data, EDA, dan K-Means |
+| `UAS FORECASTING.ipynb` | Peramalan dan pemetaan ke cluster |
+| `dataset_bersih_ketenagakerjaan_hungaria (2) (1).csv` | Dataset bersih 1.400 × 13 (dipakai notebook UAS) |
+| `evaluasi_model (2).csv` | Tabel evaluasi MAE dan RMSE tiap model |
+| `prediksi_20_kuartal.csv` | Hasil prediksi 20 kuartal untuk tiap wilayah |
+| `perpindahan_cluster.csv` | Perbandingan cluster sekarang dan prediksi |
+| `clustering-scatter.png` | Gambar hasil clustering |
+| `forecast-contoh.png` | Gambar contoh peramalan |
+| `requirements.txt` | Daftar library Python |
+
+---
+
+## ▶️ Cara Menjalankan
+
+### 🟠 Di Google Colab (paling mudah)
+
+1. Klik tombol **Buka di Colab** di bagian atas halaman ini.
+2. Jalankan sel dari atas. Saat diminta, unggah berkas data:
+   - **UTS** → data mentah KSH (`stadat-mun0162-20.2.2.2-en.csv`, unduh dari [stADAT](https://www.ksh.hu/stadat), tabel 20.2.2.2)
+   - **UAS** → `dataset_bersih_ketenagakerjaan_hungaria (2) (1).csv` dari repo ini
+
+### 💻 Di komputer sendiri
 
 ```bash
-git clone https://github.com/USERNAME/analisis-ketenagakerjaan-hungaria.git
-cd analisis-ketenagakerjaan-hungaria
+git clone https://github.com/hestisisi3/ketenagakerjaan-hungaria-ml.git
+cd ketenagakerjaan-hungaria-ml
 
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
@@ -101,19 +160,25 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-Jalankan notebook 01 lebih dulu. Notebook ini menghasilkan `dataset_bersih_ketenagakerjaan_hungaria.csv`, yang kemudian dipakai notebook 02 (simpan di folder `data/`).
+Jalankan **UTS** lebih dulu (menghasilkan dataset bersih), lalu **UAS**. Kalau hanya ingin mencoba UAS, dataset bersih di repo ini sudah cukup.
 
-## Teknologi
+---
 
-Python, pandas, NumPy, scikit-learn, statsmodels, matplotlib, seaborn.
+## 🛠️ Teknologi
 
-## Sumber data
+`Python` · `pandas` · `NumPy` · `scikit-learn` · `statsmodels` · `matplotlib` · `seaborn`
 
-Hungarian Central Statistical Office (KSH), [stADAT](https://www.ksh.hu/stadat), tabel 20.2.2.2.
+## 📚 Sumber Data
 
-## Penulis
+Hungarian Central Statistical Office (KSH), [stADAT](https://www.ksh.hu/stadat), tabel *20.2.2.2 Economic activity of population aged 15–64 by counties and regions, quarterly*.
 
-**Hesti Sisila Wati**
-Sistem Komputer, Fakultas Ilmu Komputer, Universitas Sriwijaya
+---
 
-Dilisensikan di bawah [MIT License](LICENSE).
+<div align="center">
+
+Dibuat oleh **Hesti Sisila Wati**, **Nabila Triza**, dan **Maike Haryanti**
+Sistem Komputer · Fakultas Ilmu Komputer · Universitas Sriwijaya
+
+⭐ Kalau repo ini bermanfaat, kasih bintang ya!
+
+</div>
