@@ -1,0 +1,10 @@
+Fitur,Model,MAE,RMSE
+Activity rate,Holt-Winters,1.605,1.841
+Activity rate,Naive (pembanding),1.442,1.63
+Activity rate,SARIMA,1.456,1.666
+Unemployment rate,Holt-Winters,1.114,1.317
+Unemployment rate,Naive (pembanding),1.155,1.35
+Unemployment rate,SARIMA,1.29,1.481
+Potential reserve rate,Holt-Winters,1.017,1.208
+Potential reserve rate,Naive (pembanding),1.008,1.195
+Potential reserve rate,SARIMA,1.144,1.334
